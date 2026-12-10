@@ -283,35 +283,29 @@ causes confusing behavior after a restart.
 
 ## Testing
 
-Always write unit tests for new behavior. There is no class of feature that's "too
-complex" or "too side-effectful" to test. Authentication flows, disk reads/writes, HTTP
-requests, UI rendering, and concurrency are all testable when you separate decision logic
-from I/O.
+Keep testing proportional to the change. Add or update automated tests when they cover
+meaningful behavior, a demonstrated bug regression, or an important contract not already
+adequately covered. Reuse existing coverage first and choose the smallest useful set of
+cases based on actual risk. A PR does not need new tests merely to exist.
 
-Here's the approach...
+Documentation, formatting, mechanical, type-only, and already-covered changes do not
+automatically need new tests. Do not add redundant case matrices, tests of logic defined
+only in tests, or exact snapshots of incidental implementation details merely to increase
+coverage. Do not introduce fixtures, abstractions, or production refactoring only to
+satisfy a test quota.
 
-1. **Extract pure decision logic into a separate module.** If a component decides which
-   onboarding steps to show, or which auth method to use, or how to merge two configs,
-   that decision should live in a function that takes its inputs as arguments and returns
-   a value, with no I/O, no globals, and no `Date.now()`. Tests then exercise it directly
-   without touching the real subsystem.
-2. **Mock the boundaries, not the logic.** Stub the secure-storage layer, the network
-   client, the filesystem, the OAuth provider, or whatever else sits at the edge. Don't
-   mock the function under test or assert on internal call counts. Assert on observable
-   outputs instead.
-3. **Use state machines to verify truthiness.** When the feature has multiple conditions
-   (e.g., "is theme picked AND is Discord authed?"), write a test that walks every
-   combination of those booleans and asserts the expected branch. Loop over the 2^N truth
-   table rather than picking a few cases. Invariants ("X is always true", "Y never
-   duplicates") catch bugs that case-by-case tests miss.
-4. **Pin contracts that are easy to break.** If a function must be pure, write a test that
-   calls it twice with the same input and asserts both results are equal. If a list must
-   stay in a fixed order, assert the order. If an array shrinking would break the caller,
-   document that with a regression test.
-5. **For UI, test the data the UI consumes.** Don't try to assert on rendered pixels.
-   Instead, test the helper that produces the props/state the component renders from. The
-   React/Ink component itself becomes a thin shell over tested logic.
+When tests are warranted...
 
-If a feature is hard to test, that's a signal to refactor, usually by extracting the
-decision into a pure helper and pushing I/O to the edges. "Hard to test" is never an
-acceptable reason to skip tests.
+1. **Assert observable behavior** → Test meaningful outputs and contracts at the
+   appropriate layer, not internal call counts or incidental bookkeeping.
+2. **Mock I/O boundaries** → Stub the filesystem, network, storage, or other external
+   dependencies rather than the logic under test.
+3. **Cover relevant risks** → Include edge cases and negative cases when they protect
+   against plausible failures, without exhaustively multiplying low-value combinations.
+4. **Keep the design focused** → Separate decision logic from I/O when it improves the
+   implementation and makes meaningful tests practical, not merely to create test targets.
+
+Run relevant existing checks and use focused integration or manual verification when
+appropriate. Briefly explain why extra automated tests were unnecessary when that decision
+is not obvious. Existing required CI checks and coverage thresholds still apply; do not
+weaken them merely to make a change pass.
