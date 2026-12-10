@@ -117,10 +117,13 @@ body accurately reflect what the diff contains.
 
 Follow the same naming conventions of commit messages for PR titles.
 
-Write the PR description as one or two concise plain paragraphs explaining what changed
-and why, in complete sentences following our [Markdown Style](#markdown-style)
-conventions. Do not use headings, including "Summary" or "Test plan", or checklist
-boilerplate.
+Keep PR descriptions to about two short sentences in one plain paragraph, explaining what
+changed and why while following our [Markdown Style](#markdown-style) conventions. Mention
+verification only when it adds useful context, and avoid exhaustive change lists or
+testing narration. Do not use headings, including "Summary" or "Test plan", or checklist
+boilerplate. Keep inline Markdown formatting, using backticks for code directives,
+commands, file and directory paths, identifiers, and literal values (e.g., `--!strict`,
+`Source/DataModel/`, `git diff --check`).
 
 As commits get added before the PR is merged, make sure to update the PR title and
 description to accurately reflect the current state of the changes.
