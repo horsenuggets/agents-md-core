@@ -174,6 +174,12 @@ They also apply to your own replies to the user. Write chat responses in the sam
 (bold labels, arrows, ellipses before lists, and no dashes as punctuation) so that what
 you say reads the same way as what you write in files.
 
+### Direct Descriptions
+
+- Describe what something is or does directly in ordinary explanations and feature
+  descriptions. Avoid contrastive framing such as "X, not Y" or "It is X. It is not Y".
+- Keep necessary safety restrictions clear and explicit.
+
 ### Headings
 
 - Use Title Case for headings (e.g., `### File & Folder Naming`). Also, generally replace
